@@ -211,7 +211,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="home" className="relative isolate overflow-hidden">
+    <section id="home" className="relative isolate">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-[780px] bg-[radial-gradient(ellipse_at_50%_-20%,color-mix(in_oklch,var(--primary)_17%,transparent),transparent_65%)]"
