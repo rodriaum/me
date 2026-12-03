@@ -19,6 +19,7 @@ import {
 
 import { projects, skillGroups } from "./data"
 import { SectionHeading } from "./shared"
+import { ScrollReveal } from "./scroll-reveal"
 
 const CONTACT_EMAIL = "contact@rodriaum.com"
 const GITHUB_PROFILE = "https://github.com/rodriaum"
@@ -95,22 +96,29 @@ export function Hero() {
 
       <div className="mx-auto grid min-h-[680px] max-w-6xl items-center gap-14 px-5 pb-24 pt-48 sm:px-8 sm:pt-52 lg:grid-cols-[1.25fr_0.75fr] lg:pb-28 lg:pt-52">
         <div>
+          <ScrollReveal blur={14} distance={10} duration={1.1}>
           <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
             <span className="size-1.5 rounded-full bg-emerald-500" />
             Full-stack developer
           </div>
+          </ScrollReveal>
 
+          <ScrollReveal blur={14} delay={0.12} distance={12} duration={1.25}>
           <h1 className="mt-8 max-w-4xl text-5xl font-semibold leading-[1.06] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
             Building digital
             <br />
             things with <span className="text-primary">purpose.</span>
           </h1>
+          </ScrollReveal>
 
+          <ScrollReveal delay={0.24} blur={8}>
           <p className="mt-7 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
             Hi, I’m Rodrigo. I build digital products and experiences, from the
             first idea to the finest details.
           </p>
+          </ScrollReveal>
 
+          <ScrollReveal delay={0.34}>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Button
               size="lg"
@@ -132,7 +140,9 @@ export function Hero() {
               Contact me <Mail data-icon="inline-end" />
             </Button>
           </div>
+          </ScrollReveal>
 
+          <ScrollReveal delay={0.44} distance={8}>
           <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">
               <MapPin className="size-4" />
@@ -143,11 +153,12 @@ export function Hero() {
               Software engineering
             </span>
           </div>
+          </ScrollReveal>
         </div>
 
-        <div className="relative mx-auto w-full max-w-sm">
+        <ScrollReveal className="relative mx-auto w-full max-w-sm" delay={0.25} distance={28} blur={12} duration={1.2}>
           <HeroProfileCard />
-        </div>
+        </ScrollReveal>
       </div>
 
       <a
@@ -164,11 +175,14 @@ export function About() {
   return (
     <section id="about" className="border-y border-border/60 bg-muted/20">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
-        <SectionHeading
-          eyebrow="A little about me"
-          title="Driven by curiosity. Built through code."
-        />
+        <ScrollReveal blur={8}>
+          <SectionHeading
+            eyebrow="A little about me"
+            title="Driven by curiosity. Built through code."
+          />
+        </ScrollReveal>
 
+        <ScrollReveal delay={0.12} blur={8}>
         <div className="space-y-5 text-base leading-8 text-muted-foreground">
           <p>
             I started my software development journey in 2022–2023, driven by
@@ -187,6 +201,7 @@ export function About() {
             testing and vulnerability discovery.
           </p>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   )
@@ -199,12 +214,15 @@ export function Projects() {
       className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28"
     >
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-        <SectionHeading
-          eyebrow="Selected work"
-          title="Projects in progress."
-          description="A selection of products I’m building. Each one brings a different challenge and an opportunity to learn."
-        />
+        <ScrollReveal blur={8}>
+          <SectionHeading
+            eyebrow="Selected work"
+            title="Projects in progress."
+            description="A selection of products I’m building. Each one brings a different challenge and an opportunity to learn."
+          />
+        </ScrollReveal>
 
+        <ScrollReveal delay={0.12} distance={10}>
         <Button
           variant="outline"
           className="w-fit rounded-full"
@@ -214,10 +232,12 @@ export function Projects() {
         >
           More on GitHub <ArrowUpRight data-icon="inline-end" />
         </Button>
+        </ScrollReveal>
       </div>
 
       <div className="mt-12 grid gap-5 lg:grid-cols-2">
         {projects.map((project, index) => (
+          <ScrollReveal key={project.name} delay={index * 0.1} distance={22} blur={10} className="h-full">
           <Card
             key={project.name}
             className="group overflow-hidden rounded-2xl border-border bg-card shadow-none transition-colors duration-200 hover:border-foreground/20"
@@ -279,6 +299,7 @@ export function Projects() {
               </a>
             </CardContent>
           </Card>
+          </ScrollReveal>
         ))}
       </div>
     </section>
@@ -289,14 +310,17 @@ export function Skills() {
   return (
     <section id="skills" className="border-y border-border/60 bg-muted/20">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-        <SectionHeading
-          eyebrow="What I work with"
-          title="Tools for turning ideas into reality."
-          description="Technologies I currently work with, alongside others I’m exploring to keep expanding my skill set."
-        />
+        <ScrollReveal blur={8}>
+          <SectionHeading
+            eyebrow="What I work with"
+            title="Tools for turning ideas into reality."
+            description="Technologies I currently work with, alongside others I’m exploring to keep expanding my skill set."
+          />
+        </ScrollReveal>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2">
-          {skillGroups.map((group) => (
+          {skillGroups.map((group, index) => (
+            <ScrollReveal key={group.title} delay={index * 0.08} distance={18} blur={7} className="h-full">
             <Card
               key={group.title}
               className="rounded-xl border-border bg-card shadow-none transition-colors hover:border-foreground/20"
@@ -316,6 +340,7 @@ export function Skills() {
                 ))}
               </CardContent>
             </Card>
+            </ScrollReveal>
           ))}
         </div>
       </div>
@@ -332,17 +357,22 @@ export function Contact() {
       />
 
       <div className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 lg:py-32">
+        <ScrollReveal blur={12} distance={12}>
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           Have a project in mind?
         </p>
         <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">
           Let&apos;s build something great.
         </h2>
+        </ScrollReveal>
+        <ScrollReveal delay={0.12} blur={8}>
         <p className="mx-auto mt-6 max-w-xl leading-7 text-muted-foreground">
           I’m always happy to meet new people, exchange ideas and explore
           interesting opportunities. Let’s talk.
         </p>
+        </ScrollReveal>
 
+        <ScrollReveal delay={0.22}>
         <Button
           size="lg"
           className="mt-9 rounded-full px-6"
@@ -352,6 +382,7 @@ export function Contact() {
         >
           Say hello <Mail data-icon="inline-end" />
         </Button>
+        </ScrollReveal>
       </div>
     </section>
   )
