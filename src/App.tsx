@@ -9,13 +9,15 @@ import {
   Mail,
   MapPin,
   Menu,
-  Sparkles,
+  Moon,
+  Sun,
   Terminal,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { useTheme } from "@/components/theme-provider"
 
 const projects = [
   {
@@ -96,6 +98,8 @@ function Header() {
   ] as const
 
   const [open, setOpen] = React.useState(false)
+  const { theme, setTheme } = useTheme()
+  const isDark = theme === "dark"
 
   return (
     <header className="site-header fixed inset-x-0 top-0 z-50 px-3 pb-3 pt-3 sm:px-5 sm:pb-4 sm:pt-5">
@@ -140,14 +144,11 @@ function Header() {
               size="sm"
               variant="outline"
               className="rounded-full"
-              onClick={() => {
-                document.documentElement.classList.toggle("dark")
-                const next = document.documentElement.classList.contains("dark") ? "dark" : "light"
-                localStorage.setItem("theme", next)
-              }}
-              aria-label="Toggle theme"
+              onClick={() => setTheme(isDark ? "light" : "dark")}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
-              <Sparkles className="size-4" />
+              {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
             </Button>
             <Button
               size="sm"
