@@ -1,3 +1,4 @@
+import React from "react"
 import {
   ArrowDown,
   ArrowRight,
@@ -7,6 +8,7 @@ import {
   Camera,
   Mail,
   MapPin,
+  Menu,
   Sparkles,
   Terminal,
 } from "lucide-react"
@@ -91,34 +93,116 @@ function Header() {
     ["Projects", "#projects"],
     ["Skills", "#skills"],
     ["Contact", "#contact"],
-  ]
+  ] as const
+
+  const [open, setOpen] = React.useState(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="#home" className="flex items-center gap-2.5 font-semibold tracking-tight">
-          <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">
-            R
-          </span>
-          <span>rodriaum</span>
-        </a>
+    <header className="site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-background focus:px-4 focus:py-2"
+      >
+        Skip to content
+      </a>
 
-        <div className="hidden items-center gap-7 md:flex">
-          {links.map(([label, href]) => (
-            <a
-              key={href}
-              href={href}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+      <div className="mx-auto max-w-6xl">
+        <div className="flex h-[68px] items-center justify-between rounded-2xl border border-border/70 bg-background/75 px-3 shadow-lg shadow-black/[0.03] backdrop-blur-2xl sm:px-4">
+          <a
+            href="#home"
+            aria-label="Rodrigo Ferreira homepage"
+            className="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight"
+          >
+            <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">
+              R
+            </span>
+            <span>rodriaum<span className="text-primary">.</span></span>
+          </a>
+
+          <nav aria-label="Primary navigation" className="hidden flex-1 items-center justify-center md:flex">
+            <div className="flex items-center gap-1">
+              {links.map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="rounded-xl px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </nav>
+
+          <div className="hidden shrink-0 items-center gap-2 md:flex">
+            <Button
+              size="sm"
+              variant="outline"
+              className="rounded-full"
+              onClick={() => {
+                document.documentElement.classList.toggle("dark")
+                const next = document.documentElement.classList.contains("dark") ? "dark" : "light"
+                localStorage.setItem("theme", next)
+              }}
+              aria-label="Toggle theme"
             >
-              {label}
-            </a>
-          ))}
-        </div>
+              <Sparkles className="size-4" />
+            </Button>
+            <Button
+              size="sm"
+              className="rounded-full"
+              onClick={() => { window.location.href = "mailto:contact@rodriaum.com" }}
+            >
+              Get in touch <ArrowUpRight data-icon="inline-end" />
+            </Button>
+          </div>
 
-        <Button size="sm" className="rounded-full" onClick={() => { window.location.href = "mailto:contact@rodriaum.com" }}>
-          Get in touch <ArrowUpRight data-icon="inline-end" />
-        </Button>
-      </nav>
+          <div className="md:hidden">
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger
+                render={
+                  <Button type="button" aria-label="Open menu" variant="outline" size="icon">
+                    <Menu aria-hidden="true" className="size-4" />
+                  </Button>
+                }
+              />
+              <SheetContent side="right" className="w-[min(88vw,360px)] gap-0">
+                <SheetHeader>
+                  <SheetTitle>
+                    <a href="#home" onClick={() => setOpen(false)} className="font-semibold tracking-tight">
+                      rodriaum<span className="text-primary">.</span>
+                    </a>
+                  </SheetTitle>
+                </SheetHeader>
+                <nav aria-label="Mobile navigation" className="px-4">
+                  <div className="flex flex-col gap-1">
+                    {links.map(([label, href]) => (
+                      <a
+                        key={href}
+                        href={href}
+                        onClick={() => setOpen(false)}
+                        className="rounded-xl px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                      >
+                        {label}
+                      </a>
+                    ))}
+                  </div>
+                </nav>
+                <div className="mt-auto flex flex-col gap-3 border-t p-4">
+                  <Button
+                    className="w-full rounded-full"
+                    onClick={() => {
+                      setOpen(false)
+                      window.location.href = "mailto:contact@rodriaum.com"
+                    }}
+                  >
+                    Get in touch <ArrowUpRight data-icon="inline-end" />
+                  </Button>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </div>
     </header>
   )
 }
@@ -391,7 +475,7 @@ export function App() {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <Header />
-      <main>
+      <main id="main-content" className="pt-24">
         <Hero />
         <About />
         <Projects />
