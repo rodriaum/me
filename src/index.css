@@ -161,3 +161,43 @@
     @apply font-sans;
     }
 }
+
+
+/* Scroll reveal animations */
+[data-scroll-reveal] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+[data-scroll-reveal][data-reveal-ready="true"]:not([data-reveal-visible="true"]) {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-distance, 20px), 0);
+  filter: blur(var(--reveal-blur, 0px));
+  transition: none;
+}
+
+[data-scroll-reveal][data-reveal-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+  transition-property: opacity, transform, filter;
+  transition-duration: var(--reveal-duration, 0.72s);
+  transition-delay: var(--reveal-delay, 0s);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal],
+  [data-scroll-reveal][data-reveal-ready="true"]:not([data-reveal-visible="true"]),
+  [data-scroll-reveal][data-reveal-visible="true"] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
