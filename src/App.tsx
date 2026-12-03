@@ -437,7 +437,7 @@ function Contact() {
           I’m always happy to meet new people, exchange ideas and explore
           interesting opportunities. Let’s talk.
         </p>
-        <Button size="lg" className="mt-9 rounded-full px-6" onClick={() => { window.location.href = "mailto:contact@rodriaum.com" }}>
+        <Button size="lg" className="mt-9 rounded-full px-6" onClick={() => { window.location.href = "mailto:contact@e.rodriaum.com" }}>
           Say hello <Mail data-icon="inline-end" />
         </Button>
       </div>
