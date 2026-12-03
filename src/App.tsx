@@ -217,10 +217,10 @@ function Hero() {
       />
       <div className="mx-auto grid min-h-[680px] max-w-6xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:py-28">
         <div>
-          <Badge variant="outline" className="rounded-full px-3 py-1 font-medium">
-            <span className="mr-2 size-1.5 rounded-full bg-emerald-500" />
+          <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+            <span className="size-1.5 rounded-full bg-emerald-500" />
             Full-stack developer
-          </Badge>
+          </div>
 
           <h1 className="mt-8 max-w-4xl text-5xl font-semibold leading-[1.06] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
             Building digital
@@ -253,8 +253,7 @@ function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-sm">
-          <div className="absolute -inset-5 rounded-[2rem] bg-primary/10 blur-3xl" />
-          <Card className="relative overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-2xl shadow-primary/5">
+          <Card className="relative overflow-hidden rounded-2xl border-border bg-card shadow-none">
             <CardHeader className="space-y-5 p-7 pb-4">
               <div className="flex items-center justify-between">
                 <div className="flex gap-1.5">
@@ -264,8 +263,8 @@ function Hero() {
                 </div>
                 <span className="font-mono text-[11px] text-muted-foreground">about.ts</span>
               </div>
-              <div className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <Terminal className="size-8" />
+              <div className="flex size-12 items-center justify-center rounded-xl border border-border bg-muted/50 text-foreground">
+                <Terminal className="size-6" />
               </div>
               <div>
                 <CardTitle className="text-2xl tracking-tight">Rodrigo Ferreira</CardTitle>
@@ -281,19 +280,14 @@ function Hero() {
                 <p className="pl-4"><span className="text-muted-foreground">coffee:</span> true,</p>
                 <p>{"}"}</p>
               </div>
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-6 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
                 {["Java", "TypeScript", "C#", "SQL"].map((item) => (
-                  <Badge key={item} variant="secondary" className="rounded-full">
-                    {item}
-                  </Badge>
+                  <span key={item}>{item}</span>
                 ))}
               </div>
             </CardContent>
           </Card>
-          <div className="absolute -bottom-5 -left-7 hidden items-center gap-2 rounded-2xl border border-border/70 bg-card px-4 py-3 text-xs shadow-lg sm:flex">
-            <Sparkles className="size-4 text-primary" />
-            <span className="font-medium">Curiosity drives everything</span>
-          </div>
+
         </div>
       </div>
       <a
@@ -353,40 +347,34 @@ function Projects() {
         {projects.map((project, index) => (
           <Card
             key={project.name}
-            className="group overflow-hidden rounded-3xl border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5"
+            className="group overflow-hidden rounded-2xl border-border bg-card shadow-none transition-colors duration-200 hover:border-foreground/20"
           >
-            <div className={`relative flex h-56 items-center justify-center overflow-hidden bg-gradient-to-br ${project.accent}`}>
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklch,var(--border)_45%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklch,var(--border)_45%,transparent)_1px,transparent_1px)] bg-size-[28px_28px] opacity-40" />
-              <div className="relative flex size-24 items-center justify-center rounded-[1.8rem] border border-white/20 bg-background/75 text-5xl font-semibold tracking-tighter shadow-2xl backdrop-blur-xl transition-transform duration-500 group-hover:scale-105">
+            <div className="relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-muted/30">
+              <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-size-[32px_32px] opacity-35" />
+              <div className="relative flex size-20 items-center justify-center rounded-2xl border border-border bg-background text-4xl font-semibold tracking-tight transition-transform duration-300 group-hover:scale-[1.03]">
                 {project.mark}
               </div>
-              <div className="absolute left-5 top-5">
-                <Badge variant="secondary" className="rounded-full border border-border/50 bg-background/80 backdrop-blur">
-                  {project.category}
-                </Badge>
-              </div>
-              <span className="absolute bottom-5 right-5 font-mono text-xs text-muted-foreground">
-                0{index + 1} / 02
+              <span className="absolute bottom-4 right-5 font-mono text-[11px] text-muted-foreground">
+                0{index + 1}
               </span>
             </div>
             <CardHeader className="space-y-3 p-6 pb-3 sm:p-7 sm:pb-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <CardTitle className="text-2xl tracking-tight">{project.name}</CardTitle>
-                <Badge variant="outline" className="rounded-full border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
-                  <span className="mr-1.5 size-1.5 rounded-full bg-emerald-500" />
+                <CardTitle className="text-xl tracking-tight">{project.name}</CardTitle>
+                <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                  <span className="size-1.5 rounded-full bg-amber-500" />
                   {project.label}
-                </Badge>
+                </span>
               </div>
+              <p className="text-xs text-muted-foreground">{project.category}</p>
               <CardDescription className="text-sm leading-7 text-muted-foreground">
                 {project.description}
               </CardDescription>
             </CardHeader>
             <CardContent className="p-6 pt-3 sm:p-7 sm:pt-3">
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-x-3 gap-y-2 text-xs text-muted-foreground">
                 {project.technologies.map((technology) => (
-                  <Badge key={technology} variant="secondary" className="rounded-full font-normal">
-                    {technology}
-                  </Badge>
+                  <span key={technology}>{technology}</span>
                 ))}
               </div>
               <div className="my-6 h-px w-full bg-border" />
@@ -417,15 +405,13 @@ function Skills() {
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {skills.map((group) => (
-            <Card key={group.title} className="rounded-2xl border-border/70 bg-card/80">
+            <Card key={group.title} className="rounded-xl border-border bg-card shadow-none transition-colors hover:border-foreground/20">
               <CardHeader className="p-6 pb-3">
                 <CardTitle className="text-base">{group.title}</CardTitle>
               </CardHeader>
-              <CardContent className="flex flex-wrap gap-2 p-6 pt-2">
+              <CardContent className="flex flex-wrap gap-x-3 gap-y-2 p-6 pt-2">
                 {group.items.map((skill) => (
-                  <Badge key={skill} variant="secondary" className="rounded-full px-3 py-1 font-normal">
-                    {skill}
-                  </Badge>
+                  <span key={skill} className="text-sm text-muted-foreground">{skill}</span>
                 ))}
               </CardContent>
             </Card>
