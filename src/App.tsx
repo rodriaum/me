@@ -216,7 +216,7 @@ function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-[780px] bg-[radial-gradient(ellipse_at_50%_-20%,color-mix(in_oklch,var(--primary)_17%,transparent),transparent_65%)]"
       />
-      <div className="mx-auto grid min-h-[680px] max-w-6xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:py-28">
+      <div className="mx-auto grid min-h-[680px] max-w-6xl items-center gap-14 px-5 pb-24 pt-40 sm:px-8 sm:pt-44 lg:grid-cols-[1.25fr_0.75fr] lg:py-28">
         <div>
           <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
             <span className="size-1.5 rounded-full bg-emerald-500" />
