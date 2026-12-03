@@ -1,0 +1,358 @@
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  Mail,
+  MapPin,
+  Terminal,
+} from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+import { projects, skillGroups } from "./data"
+import { SectionHeading } from "./shared"
+
+const CONTACT_EMAIL = "contact@rodriaum.com"
+const GITHUB_PROFILE = "https://github.com/rodriaum"
+
+function HeroProfileCard() {
+  const technologies = ["Java", "TypeScript", "C#", "SQL"]
+
+  return (
+    <Card className="relative overflow-hidden rounded-2xl border-border bg-card shadow-none">
+      <CardHeader className="space-y-5 p-7 pb-4">
+        <div className="flex items-center justify-between">
+          <div className="flex gap-1.5" aria-hidden="true">
+            <span className="size-2.5 rounded-full bg-red-400/80" />
+            <span className="size-2.5 rounded-full bg-amber-400/80" />
+            <span className="size-2.5 rounded-full bg-emerald-400/80" />
+          </div>
+          <span className="font-mono text-[11px] text-muted-foreground">
+            about.ts
+          </span>
+        </div>
+
+        <div className="flex size-12 items-center justify-center rounded-xl border border-border bg-muted/50 text-foreground">
+          <Terminal className="size-6" />
+        </div>
+
+        <div>
+          <CardTitle className="text-2xl tracking-tight">
+            Rodrigo Ferreira
+          </CardTitle>
+          <CardDescription className="mt-1">
+            Full-stack developer
+          </CardDescription>
+        </div>
+      </CardHeader>
+
+      <CardContent className="px-7 pb-7">
+        <div className="mb-5 h-px w-full bg-border" />
+
+        <div className="space-y-3 font-mono text-xs leading-relaxed">
+          <p>
+            <span className="text-primary">const</span> developer = {"{"}
+          </p>
+          <p className="pl-4">
+            <span className="text-muted-foreground">focus:</span> "building
+            products",
+          </p>
+          <p className="pl-4">
+            <span className="text-muted-foreground">mindset:</span> "always
+            learning",
+          </p>
+          <p className="pl-4">
+            <span className="text-muted-foreground">coffee:</span> true,
+          </p>
+          <p>{"}"}</p>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+          {technologies.map((technology) => (
+            <span key={technology}>{technology}</span>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+export function Hero() {
+  return (
+    <section id="home" className="relative isolate">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-[780px] bg-[radial-gradient(ellipse_at_50%_-20%,color-mix(in_oklch,var(--primary)_17%,transparent),transparent_65%)]"
+      />
+
+      <div className="mx-auto grid min-h-[680px] max-w-6xl items-center gap-14 px-5 pb-24 pt-48 sm:px-8 sm:pt-52 lg:grid-cols-[1.25fr_0.75fr] lg:pb-28 lg:pt-52">
+        <div>
+          <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+            <span className="size-1.5 rounded-full bg-emerald-500" />
+            Full-stack developer
+          </div>
+
+          <h1 className="mt-8 max-w-4xl text-5xl font-semibold leading-[1.06] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
+            Building digital
+            <br />
+            things with <span className="text-primary">purpose.</span>
+          </h1>
+
+          <p className="mt-7 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
+            Hi, I’m Rodrigo. I build digital products and experiences, from the
+            first idea to the finest details.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Button
+              size="lg"
+              className="rounded-full px-5"
+              onClick={() => {
+                window.location.hash = "projects"
+              }}
+            >
+              Explore my work <ArrowRight data-icon="inline-end" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="rounded-full px-5"
+              onClick={() => {
+                window.location.href = `mailto:${CONTACT_EMAIL}`
+              }}
+            >
+              Contact me <Mail data-icon="inline-end" />
+            </Button>
+          </div>
+
+          <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="size-4" />
+              Portugal / Italy
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Code2 className="size-4" />
+              Software engineering
+            </span>
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-sm">
+          <HeroProfileCard />
+        </div>
+      </div>
+
+      <a
+        href="#about"
+        className="mx-auto mb-8 flex w-fit items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
+      >
+        Scroll to discover <ArrowDown className="size-3.5" />
+      </a>
+    </section>
+  )
+}
+
+export function About() {
+  return (
+    <section id="about" className="border-y border-border/60 bg-muted/20">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
+        <SectionHeading
+          eyebrow="A little about me"
+          title="Driven by curiosity. Built through code."
+        />
+
+        <div className="space-y-5 text-base leading-8 text-muted-foreground">
+          <p>
+            I started my software development journey in 2022–2023, driven by
+            curiosity about the systems behind the games I played. That
+            curiosity led me to Java, the language behind Minecraft Java
+            Edition.
+          </p>
+          <p>
+            Since then, I’ve continued to grow my technical skills with the goal
+            of becoming a well-rounded full-stack developer. I’m particularly
+            interested in software engineering and cybersecurity.
+          </p>
+          <p>
+            Beyond software development, I’m also interested in hardware,
+            networking and information security, especially system protection,
+            testing and vulnerability discovery.
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Projects() {
+  return (
+    <section
+      id="projects"
+      className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28"
+    >
+      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <SectionHeading
+          eyebrow="Selected work"
+          title="Projects in progress."
+          description="A selection of products I’m building. Each one brings a different challenge and an opportunity to learn."
+        />
+
+        <Button
+          variant="outline"
+          className="w-fit rounded-full"
+          onClick={() => {
+            window.open(GITHUB_PROFILE, "_blank", "noopener,noreferrer")
+          }}
+        >
+          More on GitHub <ArrowUpRight data-icon="inline-end" />
+        </Button>
+      </div>
+
+      <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        {projects.map((project, index) => (
+          <Card
+            key={project.name}
+            className="group overflow-hidden rounded-2xl border-border bg-card shadow-none transition-colors duration-200 hover:border-foreground/20"
+          >
+            <div className="relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-muted/30">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-size-[32px_32px] opacity-35"
+              />
+
+              <img
+                src={project.image}
+                alt={`${project.name} logo`}
+                className="relative size-20 rounded-2xl border border-border bg-background object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+
+              <span className="absolute bottom-4 right-5 font-mono text-[11px] text-muted-foreground">
+                0{index + 1}
+              </span>
+            </div>
+
+            <CardHeader className="space-y-3 p-6 pb-3 sm:p-7 sm:pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <CardTitle className="text-xl tracking-tight">
+                  {project.name}
+                </CardTitle>
+                <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                  <span className="size-1.5 rounded-full bg-amber-500" />
+                  {project.status}
+                </span>
+              </div>
+
+              <p className="text-xs text-muted-foreground">
+                {project.category}
+              </p>
+              <CardDescription className="text-sm leading-7 text-muted-foreground">
+                {project.description}
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent className="p-6 pt-3 sm:p-7 sm:pt-3">
+              <div className="flex flex-wrap gap-x-3 gap-y-2 text-xs text-muted-foreground">
+                {project.technologies.map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
+              </div>
+
+              <div className="my-6 h-px w-full bg-border" />
+
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-primary"
+              >
+                Explore project
+                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Skills() {
+  return (
+    <section id="skills" className="border-y border-border/60 bg-muted/20">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+        <SectionHeading
+          eyebrow="What I work with"
+          title="Tools for turning ideas into reality."
+          description="Technologies I currently work with, alongside others I’m exploring to keep expanding my skill set."
+        />
+
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          {skillGroups.map((group) => (
+            <Card
+              key={group.title}
+              className="rounded-xl border-border bg-card shadow-none transition-colors hover:border-foreground/20"
+            >
+              <CardHeader className="p-6 pb-3">
+                <CardTitle className="text-base">{group.title}</CardTitle>
+              </CardHeader>
+
+              <CardContent className="flex flex-wrap gap-x-3 gap-y-2 p-6 pt-2">
+                {group.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="text-sm text-muted-foreground"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Contact() {
+  return (
+    <section id="contact" className="relative isolate overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_100%,color-mix(in_oklch,var(--primary)_14%,transparent),transparent_60%)]"
+      />
+
+      <div className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 lg:py-32">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          Have a project in mind?
+        </p>
+        <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">
+          Let&apos;s build something great.
+        </h2>
+        <p className="mx-auto mt-6 max-w-xl leading-7 text-muted-foreground">
+          I’m always happy to meet new people, exchange ideas and explore
+          interesting opportunities. Let’s talk.
+        </p>
+
+        <Button
+          size="lg"
+          className="mt-9 rounded-full px-6"
+          onClick={() => {
+            window.location.href = `mailto:${CONTACT_EMAIL}`
+          }}
+        >
+          Say hello <Mail data-icon="inline-end" />
+        </Button>
+      </div>
+    </section>
+  )
+}
