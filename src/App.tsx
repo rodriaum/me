@@ -22,7 +22,7 @@ const projects = [
     name: "Zayro",
     label: "In development",
     description:
-      "Uma plataforma para ajudar negócios a criar a sua presença online, gerir domínios e transformar visitantes em clientes.",
+      "A platform that helps businesses build their online presence, manage domains and turn visitors into customers.",
     category: "SaaS platform",
     href: "https://zayro.rodriaum.com/pt",
     accent: "from-blue-500/20 via-indigo-500/10 to-transparent",
@@ -33,7 +33,7 @@ const projects = [
     name: "Viora",
     label: "In development",
     description:
-      "Uma experiência social centrada em localização que aproxima pessoas e lugares através de descoberta e interação em tempo real.",
+      "A location-based social experience that brings people and places closer through discovery and real-time interaction.",
     category: "Social & location",
     href: "https://viora.rodriaum.com/",
     accent: "from-violet-500/20 via-fuchsia-500/10 to-transparent",
@@ -98,7 +98,7 @@ function Header() {
   const [open, setOpen] = React.useState(false)
 
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5">
+    <header className="site-header fixed inset-x-0 top-0 z-50 bg-background/85 px-3 pb-3 pt-3 backdrop-blur-xl sm:px-5 sm:pb-4 sm:pt-5">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-background focus:px-4 focus:py-2"
@@ -113,9 +113,11 @@ function Header() {
             aria-label="Rodrigo Ferreira homepage"
             className="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight"
           >
-            <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">
-              R
-            </span>
+            <img
+              src="https://github.com/rodriaum.png"
+              alt=""
+              className="size-9 rounded-xl object-cover"
+            />
             <span>rodriaum<span className="text-primary">.</span></span>
           </a>
 
@@ -212,7 +214,7 @@ function Hero() {
     <section id="home" className="relative isolate overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[680px] bg-[radial-gradient(ellipse_at_50%_-20%,color-mix(in_oklch,var(--primary)_17%,transparent),transparent_65%)]"
+        className="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-[780px] bg-[radial-gradient(ellipse_at_50%_-20%,color-mix(in_oklch,var(--primary)_17%,transparent),transparent_65%)]"
       />
       <div className="mx-auto grid min-h-[680px] max-w-6xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:py-28">
         <div>
@@ -228,8 +230,8 @@ function Hero() {
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
-            Olá, sou o Rodrigo. Desenvolvo produtos e experiências digitais,
-            desde a primeira ideia até ao último detalhe.
+            Hi, I’m Rodrigo. I build digital products and experiences,
+            from the first idea to the finest details.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -306,21 +308,19 @@ function About() {
         <SectionHeading eyebrow="A little about me" title="Driven by curiosity. Built through code." />
         <div className="space-y-5 text-base leading-8 text-muted-foreground">
           <p>
-            Comecei o meu percurso no desenvolvimento de software entre 2022 e
-            2023, movido pela curiosidade de perceber os sistemas por detrás dos
-            jogos que utilizava. Foi aí que tive o primeiro contacto com Java,
-            a linguagem por detrás do Minecraft Java Edition.
+            I started my software development journey in 2022–2023, driven by
+            curiosity about the systems behind the games I played. That curiosity
+            led me to Java, the language behind Minecraft Java Edition.
           </p>
           <p>
-            Desde então, tenho desenvolvido continuamente as minhas
-            competências técnicas com o objetivo de me tornar um programador
-            Full Stack completo, com especial interesse em engenharia de
-            software e cibersegurança.
+            Since then, I’ve continued to grow my technical skills with the goal
+            of becoming a well-rounded full-stack developer. I’m particularly
+            interested in software engineering and cybersecurity.
           </p>
           <p>
-            Para além do desenvolvimento, tenho conhecimentos de hardware,
-            redes e segurança informática, com foco na proteção de sistemas,
-            deteção de falhas e identificação de vulnerabilidades.
+            Beyond software development, I’m also interested in hardware,
+            networking and information security, especially system protection,
+            testing and vulnerability discovery.
           </p>
         </div>
       </div>
@@ -335,7 +335,7 @@ function Projects() {
         <SectionHeading
           eyebrow="Selected work"
           title="Projects in progress."
-          description="Produtos que estou a construir e a desenvolver. Cada um representa um desafio diferente e uma oportunidade para aprender."
+          description="A selection of products I’m building. Each one brings a different challenge and an opportunity to learn."
         />
         <Button variant="outline" className="w-fit rounded-full" onClick={() => { window.open("https://github.com/rodriaum", "_blank", "noopener,noreferrer") }}>
           More on GitHub <ArrowUpRight data-icon="inline-end" />
@@ -400,7 +400,7 @@ function Skills() {
         <SectionHeading
           eyebrow="What I work with"
           title="Tools for turning ideas into reality."
-          description="Tecnologias com que trabalho atualmente e outras que estou a explorar para alargar o meu conhecimento."
+          description="Technologies I currently work with, alongside others I’m exploring to keep expanding my skill set."
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {skills.map((group) => (
@@ -431,8 +431,8 @@ function Contact() {
           Let&apos;s build something great.
         </h2>
         <p className="mx-auto mt-6 max-w-xl leading-7 text-muted-foreground">
-          Estou sempre aberto a conhecer novas pessoas, trocar ideias e explorar
-          oportunidades interessantes. Vamos conversar.
+          I’m always happy to meet new people, exchange ideas and explore
+          interesting opportunities. Let’s talk.
         </p>
         <Button size="lg" className="mt-9 rounded-full px-6" onClick={() => { window.location.href = "mailto:contact@rodriaum.com" }}>
           Say hello <Mail data-icon="inline-end" />
