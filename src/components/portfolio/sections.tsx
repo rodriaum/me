@@ -237,9 +237,14 @@ export function Projects() {
 
       <div className="mt-12 grid gap-5 lg:grid-cols-2">
         {projects.map((project, index) => (
-          <ScrollReveal key={project.name} delay={index * 0.1} distance={22} blur={10} className="h-full">
-          <Card
+          <ScrollReveal
             key={project.name}
+            delay={index * 0.1}
+            distance={22}
+            blur={10}
+            className="h-full"
+          >
+            <Card
             className="group overflow-hidden rounded-2xl border-border bg-card shadow-none transition-colors duration-200 hover:border-foreground/20"
           >
             <div className="relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-muted/30">
@@ -320,9 +325,14 @@ export function Skills() {
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {skillGroups.map((group, index) => (
-            <ScrollReveal key={group.title} delay={index * 0.08} distance={18} blur={7} className="h-full">
-            <Card
+            <ScrollReveal
               key={group.title}
+              delay={index * 0.08}
+              distance={18}
+              blur={7}
+              className="h-full"
+            >
+              <Card
               className="rounded-xl border-border bg-card shadow-none transition-colors hover:border-foreground/20"
             >
               <CardHeader className="p-6 pb-3">
@@ -358,7 +368,7 @@ export function Contact() {
 
       <div className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 lg:py-32">
         <ScrollReveal blur={12} distance={12}>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           Have a project in mind?
         </p>
         <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">
@@ -366,14 +376,14 @@ export function Contact() {
         </h2>
         </ScrollReveal>
         <ScrollReveal delay={0.12} blur={8}>
-        <p className="mx-auto mt-6 max-w-xl leading-7 text-muted-foreground">
+          <p className="mx-auto mt-6 max-w-xl leading-7 text-muted-foreground">
           I’m always happy to meet new people, exchange ideas and explore
           interesting opportunities. Let’s talk.
         </p>
         </ScrollReveal>
 
         <ScrollReveal delay={0.22}>
-        <Button
+          <Button
           size="lg"
           className="mt-9 rounded-full px-6"
           onClick={() => {
