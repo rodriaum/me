@@ -449,7 +449,12 @@ function Footer() {
   return (
     <footer className="border-t border-border/60">
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-7 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p className="text-muted-foreground">© {new Date().getFullYear()} Rodrigo Ferreira. Built with care.</p>
+        <div className="flex flex-col gap-1">
+          <p className="text-muted-foreground">© {new Date().getFullYear()} Rodrigo Ferreira. Built with care.</p>
+          <p className="text-xs text-muted-foreground/70">
+            Built with <a href="https://github.com/viora-studio/ui-react" target="_blank" rel="noreferrer" className="underline underline-offset-4 transition-colors hover:text-foreground">Viora Studio UI React</a> by me.
+          </p>
+        </div>
         <div className="flex items-center gap-4">
           <a aria-label="GitHub" href="https://github.com/rodriaum" target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-foreground"><Code2 className="size-4" /></a>
           <a aria-label="LinkedIn" href="https://www.linkedin.com/in/rodriaum" target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-foreground"><BriefcaseBusiness className="size-4" /></a>
