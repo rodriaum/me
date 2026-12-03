@@ -107,7 +107,7 @@ function Header() {
       </a>
 
       <div className="mx-auto max-w-6xl">
-        <div className="flex h-[68px] items-center justify-between rounded-2xl border border-transparent bg-transparent px-3 shadow-none sm:px-4">
+        <div className="flex h-[68px] items-center justify-between rounded-2xl border border-border/70 bg-background/75 px-3 shadow-lg shadow-black/[0.03] backdrop-blur-2xl sm:px-4">
           <a
             href="#home"
             aria-label="Rodrigo Ferreira homepage"
@@ -464,7 +464,7 @@ export function App() {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <Header />
-      <main id="main-content">
+      <main id="main-content" className="pt-24">
         <Hero />
         <About />
         <Projects />
