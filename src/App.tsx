@@ -26,7 +26,7 @@ const projects = [
     category: "SaaS platform",
     href: "https://zayro.rodriaum.com/pt",
     accent: "from-blue-500/20 via-indigo-500/10 to-transparent",
-    mark: "Z",
+    image: "/projects/zayro.webp",
     technologies: ["Next.js", "TypeScript", "Supabase", "Stripe"],
   },
   {
@@ -37,7 +37,7 @@ const projects = [
     category: "Social & location",
     href: "https://viora.rodriaum.com/",
     accent: "from-violet-500/20 via-fuchsia-500/10 to-transparent",
-    mark: "V",
+    image: "/projects/viora.webp",
     technologies: ["React Native", "Spring Boot", "PostgreSQL", "LiveKit"],
   },
 ]
@@ -98,7 +98,7 @@ function Header() {
   const [open, setOpen] = React.useState(false)
 
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-50 bg-background/85 px-3 pb-3 pt-3 backdrop-blur-xl sm:px-5 sm:pb-4 sm:pt-5">
+    <header className="site-header fixed inset-x-0 top-0 z-50 px-3 pb-3 pt-3 sm:px-5 sm:pb-4 sm:pt-5">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-background focus:px-4 focus:py-2"
@@ -107,7 +107,7 @@ function Header() {
       </a>
 
       <div className="mx-auto max-w-6xl">
-        <div className="flex h-[68px] items-center justify-between rounded-2xl border border-border/70 bg-background/75 px-3 shadow-lg shadow-black/[0.03] backdrop-blur-2xl sm:px-4">
+        <div className="flex h-[68px] items-center justify-between rounded-2xl border border-transparent bg-transparent px-3 shadow-none sm:px-4">
           <a
             href="#home"
             aria-label="Rodrigo Ferreira homepage"
@@ -350,9 +350,12 @@ function Projects() {
           >
             <div className="relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-muted/30">
               <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-size-[32px_32px] opacity-35" />
-              <div className="relative flex size-20 items-center justify-center rounded-2xl border border-border bg-background text-4xl font-semibold tracking-tight transition-transform duration-300 group-hover:scale-[1.03]">
-                {project.mark}
-              </div>
+              <img
+                src={project.image}
+                alt={`${project.name} logo`}
+                className="relative size-20 rounded-2xl border border-border bg-background object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
               <span className="absolute bottom-4 right-5 font-mono text-[11px] text-muted-foreground">
                 0{index + 1}
               </span>
@@ -461,7 +464,7 @@ export function App() {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <Header />
-      <main id="main-content" className="pt-24">
+      <main id="main-content">
         <Hero />
         <About />
         <Projects />
