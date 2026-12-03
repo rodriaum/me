@@ -3,9 +3,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Code2,
-  Github,
-  Instagram,
-  Linkedin,
+  BriefcaseBusiness,
+  Camera,
   Mail,
   MapPin,
   Sparkles,
@@ -379,9 +378,9 @@ function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-7 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p className="text-muted-foreground">© {new Date().getFullYear()} Rodrigo Ferreira. Built with care.</p>
         <div className="flex items-center gap-4">
-          <a aria-label="GitHub" href="https://github.com/rodriaum" target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-foreground"><Github className="size-4" /></a>
-          <a aria-label="LinkedIn" href="https://www.linkedin.com/in/rodriaum" target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-foreground"><Linkedin className="size-4" /></a>
-          <a aria-label="Instagram" href="https://www.instagram.com/rodriaum" target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-foreground"><Instagram className="size-4" /></a>
+          <a aria-label="GitHub" href="https://github.com/rodriaum" target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-foreground"><Code2 className="size-4" /></a>
+          <a aria-label="LinkedIn" href="https://www.linkedin.com/in/rodriaum" target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-foreground"><BriefcaseBusiness className="size-4" /></a>
+          <a aria-label="Instagram" href="https://www.instagram.com/rodriaum" target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-foreground"><Camera className="size-4" /></a>
         </div>
       </div>
     </footer>
