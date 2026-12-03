@@ -15,7 +15,6 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
 
 const projects = [
   {
@@ -117,10 +116,8 @@ function Header() {
           ))}
         </div>
 
-        <Button asChild size="sm" className="rounded-full">
-          <a href="mailto:contact@rodriaum.com">
-            Get in touch <ArrowUpRight data-icon="inline-end" />
-          </a>
+        <Button size="sm" className="rounded-full" onClick={() => { window.location.href = "mailto:contact@rodriaum.com" }}>
+          Get in touch <ArrowUpRight data-icon="inline-end" />
         </Button>
       </nav>
     </header>
@@ -153,15 +150,11 @@ function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Button asChild size="lg" className="rounded-full px-5">
-              <a href="#projects">
-                Explore my work <ArrowRight data-icon="inline-end" />
-              </a>
+            <Button size="lg" className="rounded-full px-5" onClick={() => { window.location.hash = "projects" }}>
+              Explore my work <ArrowRight data-icon="inline-end" />
             </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full px-5">
-              <a href="mailto:contact@rodriaum.com">
-                Contact me <Mail data-icon="inline-end" />
-              </a>
+            <Button size="lg" variant="outline" className="rounded-full px-5" onClick={() => { window.location.href = "mailto:contact@rodriaum.com" }}>
+              Contact me <Mail data-icon="inline-end" />
             </Button>
           </div>
 
@@ -196,7 +189,7 @@ function Hero() {
               </div>
             </CardHeader>
             <CardContent className="px-7 pb-7">
-              <Separator className="mb-5" />
+              <div className="mb-5 h-px w-full bg-border" />
               <div className="space-y-3 font-mono text-xs leading-relaxed">
                 <p><span className="text-primary">const</span> developer = {"{"}</p>
                 <p className="pl-4"><span className="text-muted-foreground">focus:</span> "building products",</p>
@@ -267,10 +260,8 @@ function Projects() {
           title="Projects in progress."
           description="Produtos que estou a construir e a desenvolver. Cada um representa um desafio diferente e uma oportunidade para aprender."
         />
-        <Button asChild variant="outline" className="w-fit rounded-full">
-          <a href="https://github.com/rodriaum" target="_blank" rel="noreferrer">
-            More on GitHub <ArrowUpRight data-icon="inline-end" />
-          </a>
+        <Button variant="outline" className="w-fit rounded-full" onClick={() => { window.open("https://github.com/rodriaum", "_blank", "noopener,noreferrer") }}>
+          More on GitHub <ArrowUpRight data-icon="inline-end" />
         </Button>
       </div>
 
@@ -314,7 +305,7 @@ function Projects() {
                   </Badge>
                 ))}
               </div>
-              <Separator className="my-6" />
+              <div className="my-6 h-px w-full bg-border" />
               <a
                 href={project.href}
                 target="_blank"
@@ -374,10 +365,8 @@ function Contact() {
           Estou sempre aberto a conhecer novas pessoas, trocar ideias e explorar
           oportunidades interessantes. Vamos conversar.
         </p>
-        <Button asChild size="lg" className="mt-9 rounded-full px-6">
-          <a href="mailto:contact@rodriaum.com">
-            Say hello <Mail data-icon="inline-end" />
-          </a>
+        <Button size="lg" className="mt-9 rounded-full px-6" onClick={() => { window.location.href = "mailto:contact@rodriaum.com" }}>
+          Say hello <Mail data-icon="inline-end" />
         </Button>
       </div>
     </section>
