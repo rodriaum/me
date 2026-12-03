@@ -1,0 +1,16 @@
+{
+  "name": "Rodrigo Ferreira | Full-Stack Developer",
+  "short_name": "rodriaum",
+  "description": "Portfolio pessoal de Rodrigo Ferreira, full-stack developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "https://github.com/rodriaum.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
