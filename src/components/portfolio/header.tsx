@@ -23,7 +23,7 @@ const navigationLinks = [
   { label: "Contact", href: "#contact" },
 ] as const
 
-const CONTACT_EMAIL = "contact@rodriaum.com"
+const CONTACT_EMAIL = "contact@e.rodriaum.com"
 
 function ThemeToggle() {
   const { theme, setTheme } = useTheme()

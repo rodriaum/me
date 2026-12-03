@@ -21,7 +21,7 @@ import { projects, skillGroups } from "./data"
 import { SectionHeading } from "./shared"
 import { ScrollReveal } from "./scroll-reveal"
 
-const CONTACT_EMAIL = "contact@rodriaum.com"
+const CONTACT_EMAIL = "contact@e.rodriaum.com"
 const GITHUB_PROFILE = "https://github.com/rodriaum"
 
 function HeroProfileCard() {
