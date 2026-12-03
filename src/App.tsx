@@ -464,7 +464,7 @@ export function App() {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <Header />
-      <main id="main-content" className="pt-24">
+      <main id="main-content">
         <Hero />
         <About />
         <Projects />
