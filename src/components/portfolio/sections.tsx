@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react"
 import {
   ArrowDown,
   ArrowRight,
@@ -8,6 +9,8 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { colorToHex } from "@/lib/color"
 import {
   Card,
   CardContent,
@@ -279,6 +282,88 @@ export function Projects() {
           </ScrollReveal>
         ))}
       </div>
+
+    </section>
+  )
+}
+
+export function GitHubActivity() {
+  const graphRef = useRef<HTMLDivElement>(null)
+  const [graphUrl, setGraphUrl] = useState("")
+  const [days, setDays] = useState("31")
+
+  useEffect(() => {
+    const updateGraphColors = () => {
+      const container = graphRef.current
+      if (!container) return
+
+      const background = colorToHex(getComputedStyle(container).backgroundColor)
+      const foreground = colorToHex(getComputedStyle(container).color)
+      const chart = container.querySelector<HTMLElement>("[data-chart-color]")
+      if (!chart) return
+      const chartColor = colorToHex(getComputedStyle(chart).color)
+      if (!background || !foreground || !chartColor) return
+
+      const params = new URLSearchParams({
+        username: "rodriaum",
+        days,
+        type: "gradient",
+        area: "true",
+        grid: "false",
+        show_point: "false",
+        hide_title: "false",
+        hide_y_axis: "false",
+        hide_border: "true",
+        radius: "5",
+        custom_title: "My Github Contribution Graph",
+        bg_color: background,
+        title_color: foreground,
+        color: foreground,
+        area_color: chartColor,
+        line: chartColor,
+        point: chartColor,
+      })
+      setGraphUrl(`https://github-act-graph.rodriaum.com/graph?${params}`)
+    }
+
+    updateGraphColors()
+    const observer = new MutationObserver(updateGraphColors)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] })
+    return () => observer.disconnect()
+  }, [days])
+
+  return (
+    <section id="github-activity" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+      <ScrollReveal blur={8}>
+        <SectionHeading
+          eyebrow="GitHub activity"
+          title="Contributions over time."
+          description="A look at my recent GitHub activity."
+        />
+      </ScrollReveal>
+
+      <ScrollReveal className="mt-12" blur={8}>
+        <Tabs value={days} onValueChange={setDays}>
+          <TabsList aria-label="GitHub activity period">
+            <TabsTrigger value="31">31 days</TabsTrigger>
+            <TabsTrigger value="60">60 days</TabsTrigger>
+            <TabsTrigger value="90">90 days</TabsTrigger>
+          </TabsList>
+          <TabsContent value={days}>
+            <div ref={graphRef} className="bg-background text-foreground">
+              <span data-chart-color aria-hidden="true" className="hidden text-chart-3" />
+              {graphUrl && (
+                <img
+                  src={graphUrl}
+                  alt={`Rodrigo's GitHub contribution activity over the last ${days} days`}
+                  loading="lazy"
+                  className="h-auto w-full rounded-xl"
+                />
+              )}
+            </div>
+          </TabsContent>
+        </Tabs>
+      </ScrollReveal>
     </section>
   )
 }

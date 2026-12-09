@@ -26,6 +26,15 @@ export const projects = [
     href: "https://github-act-graph.rodriaum.com/",
     technologies: ["Next.js", "React", "TypeScript"],
   },
+  {
+    name: "Viora Studio UI",
+    development: false,
+    description:
+      "A shared React component library and design system for building consistent interfaces.",
+    category: "UI library",
+    href: "https://tpl-viora.rodriaum.com/",
+    technologies: ["React", "TypeScript", "Tailwind CSS"],
+  },
 ] as const
 
 export const skillGroups = [
