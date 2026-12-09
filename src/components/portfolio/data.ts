@@ -39,7 +39,7 @@ export const skillGroups = [
   },
   {
     title: "Exploring",
-    items: ["Python", "Go", "Node.js", "React", "Next.js", "Angular", "Lua"],
+    items: ["Python", "Go", "Node.js", "React", "Next.js", "Angular", "Lua", "Vite", "React Native"],
   },
   {
     title: "Tools & infrastructure",
