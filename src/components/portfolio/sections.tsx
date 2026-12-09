@@ -3,7 +3,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Code2,
-  Mail,
   MapPin,
   Terminal,
 } from "lucide-react"
