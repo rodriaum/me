@@ -1,4 +1,9 @@
 import { BriefcaseBusiness, Camera, Code2 } from "lucide-react"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 const socialLinks = [
   {
@@ -42,16 +47,22 @@ export function Footer() {
 
         <div className="flex items-center gap-4">
           {socialLinks.map(({ label, href, icon: Icon }) => (
-            <a
-              key={label}
-              aria-label={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <Icon className="size-4" />
-            </a>
+            <Tooltip key={label}>
+              <TooltipTrigger
+                render={
+                  <a
+                    aria-label={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                }
+              />
+              <TooltipContent side="top">{label}</TooltipContent>
+            </Tooltip>
           ))}
         </div>
       </div>

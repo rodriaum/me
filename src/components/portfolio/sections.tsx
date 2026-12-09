@@ -3,7 +3,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Code2,
-  Mail,
   MapPin,
   Terminal,
 } from "lucide-react"
@@ -96,24 +95,15 @@ export function Hero() {
 
       <div className="mx-auto grid min-h-[680px] max-w-6xl items-center gap-14 px-5 pb-24 pt-48 sm:px-8 sm:pt-52 lg:grid-cols-[1.25fr_0.75fr] lg:pb-28 lg:pt-52">
         <div>
-          <ScrollReveal blur={14} distance={10} duration={1.1}>
-          <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <span className="size-1.5 rounded-full bg-emerald-500" />
-            Full-stack developer
-          </div>
-          </ScrollReveal>
-
           <ScrollReveal blur={14} delay={0.12} distance={12} duration={1.25}>
           <h1 className="mt-8 max-w-4xl text-5xl font-semibold leading-[1.06] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-            Building digital
-            <br />
-            things with <span className="text-primary">purpose.</span>
+            Hello, I’m <span className="text-primary">Rodrigo</span>.
           </h1>
           </ScrollReveal>
 
           <ScrollReveal delay={0.24} blur={8}>
           <p className="mt-7 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
-            Hi, I’m Rodrigo. I build digital products and experiences, from the
+            I build digital products and experiences, from the
             first idea to the finest details.
           </p>
           </ScrollReveal>
@@ -127,7 +117,7 @@ export function Hero() {
                 window.location.hash = "projects"
               }}
             >
-              Explore my work <ArrowRight data-icon="inline-end" />
+              Explore my Work <ArrowRight data-icon="inline-end" />
             </Button>
             <Button
               size="lg"
@@ -137,7 +127,7 @@ export function Hero() {
                 window.location.href = `mailto:${CONTACT_EMAIL}`
               }}
             >
-              Contact me <Mail data-icon="inline-end" />
+              Contact Me
             </Button>
           </div>
           </ScrollReveal>
@@ -150,7 +140,7 @@ export function Hero() {
             </span>
             <span className="inline-flex items-center gap-2">
               <Code2 className="size-4" />
-              Software engineering
+              Full-stack Developer
             </span>
           </div>
           </ScrollReveal>
@@ -247,24 +237,6 @@ export function Projects() {
             <Card
             className="group overflow-hidden rounded-2xl border-border bg-card shadow-none transition-colors duration-200 hover:border-foreground/20"
           >
-            <div className="relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-muted/30">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-size-[32px_32px] opacity-35"
-              />
-
-              <img
-                src={project.image}
-                alt={`${project.name} logo`}
-                className="relative size-20 rounded-2xl border border-border bg-background object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
-                loading="lazy"
-              />
-
-              <span className="absolute bottom-4 right-5 font-mono text-[11px] text-muted-foreground">
-                0{index + 1}
-              </span>
-            </div>
-
             <CardHeader className="space-y-3 p-6 pb-3 sm:p-7 sm:pb-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <CardTitle className="text-xl tracking-tight">
@@ -390,7 +362,7 @@ export function Contact() {
             window.location.href = `mailto:${CONTACT_EMAIL}`
           }}
         >
-          Say hello <Mail data-icon="inline-end" />
+          Say Hello
         </Button>
         </ScrollReveal>
       </div>
