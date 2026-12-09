@@ -243,8 +243,8 @@ export function Projects() {
                   {project.name}
                 </CardTitle>
                 <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-                  <span className="size-1.5 rounded-full bg-amber-500" />
-                  {project.status}
+                  <span className={`size-1.5 rounded-full ${project.development ? "bg-amber-500" : "bg-emerald-500"}`} />
+                  {project.development ? "Development" : "Live"}
                 </span>
               </div>
 
