@@ -6,7 +6,6 @@ export const projects = [
       "A platform that helps businesses build their online presence, manage domains and turn visitors into customers.",
     category: "SaaS platform",
     href: "https://zayro.rodriaum.com/pt",
-    image: "/projects/zayro.webp",
     technologies: ["Next.js", "TypeScript", "Supabase", "Stripe"],
   },
   {
@@ -16,7 +15,6 @@ export const projects = [
       "A location-based social experience that brings people and places closer through discovery and real-time interaction.",
     category: "Social & location",
     href: "https://viora.rodriaum.com/",
-    image: "/projects/viora.webp",
     technologies: ["React Native", "Spring Boot", "PostgreSQL", "LiveKit"],
   },
 ] as const

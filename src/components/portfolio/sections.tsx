@@ -247,24 +247,6 @@ export function Projects() {
             <Card
             className="group overflow-hidden rounded-2xl border-border bg-card shadow-none transition-colors duration-200 hover:border-foreground/20"
           >
-            <div className="relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-muted/30">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-size-[32px_32px] opacity-35"
-              />
-
-              <img
-                src={project.image}
-                alt={`${project.name} logo`}
-                className="relative size-20 rounded-2xl border border-border bg-background object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
-                loading="lazy"
-              />
-
-              <span className="absolute bottom-4 right-5 font-mono text-[11px] text-muted-foreground">
-                0{index + 1}
-              </span>
-            </div>
-
             <CardHeader className="space-y-3 p-6 pb-3 sm:p-7 sm:pb-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <CardTitle className="text-xl tracking-tight">
