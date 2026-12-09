@@ -20,6 +20,7 @@ const navigationLinks = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
+  { label: "Activity", href: "#github-activity" },
   { label: "Contact", href: "#contact" },
 ] as const
 

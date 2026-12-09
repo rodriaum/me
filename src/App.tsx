@@ -3,6 +3,7 @@ import { Footer } from "@/components/portfolio/footer"
 import {
   About,
   Contact,
+  GitHubActivity,
   Hero,
   Projects,
   Skills,
@@ -18,6 +19,7 @@ export function App() {
         <About />
         <Projects />
         <Skills />
+        <GitHubActivity />
         <Contact />
       </main>
 
