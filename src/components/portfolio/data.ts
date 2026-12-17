@@ -5,7 +5,7 @@ export const projects = [
     description:
       "A platform that helps businesses build their online presence, manage domains and turn visitors into customers.",
     category: "SaaS platform",
-    href: "https://zayro.rodriaum.com/pt",
+    href: "https://zayrohq.com/pt",
     technologies: ["Next.js", "TypeScript", "Supabase", "Stripe"],
   },
   {
